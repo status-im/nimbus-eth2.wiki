@@ -7,7 +7,8 @@ From a Nimbus repo where `make deps` was executed:
 ```bash
 make update-remote # to get the latest HEADs for all submodules, temporarily
 cd vendor/nim-beacon-chain
-git checkout master # because you were on a detached HEAD
-git pull # not needed the first time, just when you want the latest commits in this repo and you feel confident that no relevant changes happened in its dependencies
-rm -rf ~/.cache/nimbus/BeaconNode nimcache; ../../env.sh scripts/connect_to_testnet.sh testnet0
+git checkout master # because you were probably on a detached HEAD
+git pull # not needed the first time, just when you want the latest commits in this repo
+         # and you feel confident that no relevant changes happened in its dependencies
+make testnet0
 ```

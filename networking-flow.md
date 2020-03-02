@@ -2,8 +2,10 @@ This is a collection of notes following networking related code in a beacon_node
 
 beacon_chain/beacon_node.nim:
 
-- BeaconNode.start() waitsFor node.connectToNetwork()
-- BeaconNode.connectToNetwork() awaits node.network.connectToNetwork(node.bootstrapNodes, node.bootstrapEnrs)
+- BeaconNode.start()
+  - waitsFor node.connectToNetwork()
+- BeaconNode.connectToNetwork()
+  - awaits node.network.connectToNetwork(node.bootstrapNodes, node.bootstrapEnrs)
 
 beacon_chain/eth2_network.nim:
 

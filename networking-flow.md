@@ -1,4 +1,4 @@
-This is a collection of notes following networking related code in a beacon_node instance using the Nim libp2p implementation on Linux.
+Execution flow of networking-related code in a beacon_node instance using the Nim libp2p implementation on Linux.
 
 beacon_chain/beacon_node.nim:
 

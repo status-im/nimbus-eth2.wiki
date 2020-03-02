@@ -26,7 +26,6 @@ vendor/nim-libp2p/libp2p/switch.nim:
 - Switch.start()
   - for each Switch.transports and each Switch.peerInfo awaits Transport.listen(MultiAddress, inner `handle` closure)
   - returns a seq of these futures
-
 - Switch.start.handle(Connection)
   - awaits Switch.upgradeIncoming(Connection)
   - awaits Connection.close()

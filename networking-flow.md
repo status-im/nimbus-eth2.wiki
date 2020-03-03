@@ -45,6 +45,10 @@ vendor/nim-libp2p/libp2p/switch.nim:
 
 vendor/nim-libp2p/libp2p/multistream.nim:
 
+- MultistreamSelect.select(Connection)
+  - calls MultistreamSelect.select(Connection, "")
+- MultistreamSelect.select(Connection, proto: string)
+  - calls MultistreamSelect.select(Connection, @[])
 - MultistreamSelect.select(Connection, proto: seq[string])
   - awaits Connection.write(codec: string)
   - if there's a `proto` argument, it awaits Connection.writeLp() - only on the first seq item

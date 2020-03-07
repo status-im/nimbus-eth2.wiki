@@ -104,6 +104,11 @@ vendor/nim-libp2p/libp2p/switch.nim:
 - Switch.indentify(Connection)
   - awaits Identify.indentify(Connection, PeerInfo)
 
+- Switch.subscribeToPeer(PeerInfo)
+  - awaits PubSub.subscribeToPeer(Connection)
+
+## identify
+
 vendor/nim-libp2p/libp2p/protocols/identify.nim:
 
 - Identify.indentify(Connection, PeerInfo)
@@ -113,9 +118,6 @@ vendor/nim-libp2p/libp2p/protocols/identify.nim:
 - decodeMsg(buf: seq[byte]): IdentifyInfo
   - calls initProtoBuffer(buf)
   - calls ProtoBuffer.getValue(), ProtoBuffer.getBytes() and ProtoBuffer.getString() to decode the message
-
-- Switch.subscribeToPeer(PeerInfo)
-  - awaits PubSub.subscribeToPeer(Connection)
 
 ## multistream
 

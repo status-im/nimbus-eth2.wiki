@@ -26,7 +26,7 @@ beacon_chain/libp2p_backend.nim:
   - calls Eth2DiscoveryProtocol.open()
   - calls Eth2DiscoveryProtocol.start() - currently nop
   - awaits Switch.start() and stores the resulting seq[Future[void]] in Eth2Node.libp2pTransportLoops; nothing further is done with those futures
-  - tracesAsyncErrors Eth2Node.runDiscoveryLoop(), which discovers peers and runs `dialPeer` for each discovered peer.
+  - tracesAsyncErrors Eth2Node.runDiscoveryLoop()
 
 - Eth2Node.runDiscoveryLoop()
   - in an endless loop, while more peers are wanted, awaits eth.p2p.discoveryv5.Protocol.lookupRandom()
@@ -90,6 +90,30 @@ vendor/nim-libp2p/libp2p/switch.nim:
   - if there is no Connection with the peer in Switch.connections or the existing one is closed, for each Transport in Switch.transports, for each MultiAddress in PeerInfo.addrs, awaits Transport.dial(MultiAddress), then awaits Switch.upgradeOutgoing(Connection)
   - awaits Switch.subscribeToPeer(PeerInfo)
 
+- Switch.upgradeOutgoing(Connection)
+  - awaits Switch.mux(Connection)
+
+- Switch.mux(Connection)
+  - awaits MultistreamSelect.select(Connection, muxers: seq[string])
+  - calls MuxerProvider.newMuxer (a MuxerConstructor proc) and puts the resulting Muxer object in Switch.muxed
+  - sets MuxerProvider.streamHandler to Switch.streamHandler
+  - calls Muxer.newStream() to get a new Connection stream used only for identification
+  - awaits Switch.indentify(Connection) on the new stream
+  - awaits Connection.close() on that same stream
+
+- Switch.indentify(Connection)
+  - awaits Identify.indentify(Connection, PeerInfo)
+
+vendor/nim-libp2p/libp2p/protocols/identify.nim:
+
+- Identify.indentify(Connection, PeerInfo)
+  - awaits Connection.readLp()
+  - calls decodeMsg() on the read message and returns the IdentifyInfo
+
+- decodeMsg(buf: seq[byte]): IdentifyInfo
+  - calls initProtoBuffer(buf)
+  - calls ProtoBuffer.getValue(), ProtoBuffer.getBytes() and ProtoBuffer.getString() to decode the message
+
 - Switch.subscribeToPeer(PeerInfo)
   - awaits PubSub.subscribeToPeer(Connection)
 
@@ -109,3 +133,14 @@ vendor/nim-libp2p/libp2p/multistream.nim:
 
 - MultistreamSelect.handle(Connection)
   - in a loop: awaits Connection.readLp() for a proto string and if it matches with a MultistreamSelect.handlers instance, it calls HandleHolder.protocol.handler(Connection, proto) - this handler is an LPProtoHandler proc type and it's Switch.upgradeIncoming.securedHandler() or a MuxerProvider.handler() from Switch.muxers which is usually MuxerProvider.init.handler() that does nothing
+
+## pubsub
+
+vendor/nim-libp2p/libp2p/protocols/pubsub/pubsub.nim:
+
+- PubSub.subscribeToPeer(Connection)
+  - calls PubSub.getPeer(Connection.peerInfo, PubSub.codec) to get a PubSubPeer and sets its "conn" attribute to the Connection param
+  - registers a Connection.closeEvent callback
+
+- PubSub.getPeer(PeerInfo, codec: string)
+  - calls newPubSubPeer(PeerInfo, codec) and caches the result in the PubSub object

@@ -8,6 +8,6 @@ From a nim-beacon-chain repo, after the usual `git pull; make update`, in a new 
 # bump all submodules, temporarily:
 make update-remote
 # undo some bumps:
-git restore vendor/go/src/github.com/libp2p/go-libp2p-daemon vendor/news
+git submodule update --recursive vendor/go/src/github.com/libp2p/go-libp2p-daemon vendor/news
 # test, commit, push branch, create PR as usual
 ```

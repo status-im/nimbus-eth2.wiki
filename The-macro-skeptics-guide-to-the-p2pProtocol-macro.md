@@ -1,6 +1,3 @@
-The macro-skeptics guide to the p2pProtocol macro
-=================================================
-
 This guide tries to provide the rationale behind some of the decisions taken when designing the `p2pProtocol` macro and aims to explain its inner workings.
 
 ### So, why does the macro exist in the first place?

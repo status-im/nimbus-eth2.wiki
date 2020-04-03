@@ -21,7 +21,7 @@ or
 
 ```nim
 for peer in peerPool.randomPeers(BeaconSync):
-  # do something only with
+  # do something only with peers we can sync with
 ```
 
 The key here is that you don't have to worry about gcsafety. The metadata of the protocol is a mix of constants and run-time structures associated with its type symbol.

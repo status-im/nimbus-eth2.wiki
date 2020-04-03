@@ -10,7 +10,7 @@ proc initNetworking =
   node.addCapability BeaconSync
 ```
 
-Here, `BeaconSync` is not a global variable, but rather a strongly-typed symbol. It will also represent the protocol in number of other APIs as well such as:
+Here, `BeaconSync` is not a global variable, but rather a strongly-typed symbol. It will also represent the protocol in number of other APIs such as:
 
 ```nim
 if remotePeer.supports(BeaconSync):

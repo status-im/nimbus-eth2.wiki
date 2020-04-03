@@ -26,7 +26,7 @@ for peer in peerPool.randomPeers(BeaconSync):
 
 The key here is that you don't have to worry about gcsafety. The metadata of the protocol is a mix of constants and run-time structures associated with its type symbol.
 
-Furthermore, the metadata is inter-linked. For example, to check whether a peer support a particular message, we can do:
+Furthermore, the metadata is inter-linked. For example, to check whether a peer supports a particular message, we can do:
 
 ```nim
 if peer.supports(BeaconSync.getBlocksByRange):

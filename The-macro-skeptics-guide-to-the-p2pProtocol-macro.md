@@ -75,7 +75,7 @@ As you can see, writing this code by hand would be quite tedious and error-prone
 
 #### 2. Server-side thunk proc
 
-This is a server-side proc that takes the raw contents of a P2PStream and deserializes the correct expected parameter types. We call these procs "thunks", although a trampoline might have been a better name. There procs are even more simple:
+This is a server-side proc that takes the raw contents of a P2PStream and deserializes the correct expected parameter types. We call these procs "thunks", although a trampoline might have been a better name. There procs are even simpler:
 
 ```nim
   proc status_thunk(stream: Connection; proto`gensym175130276: string): Future[void] {.gcsafe.} =

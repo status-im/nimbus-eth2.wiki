@@ -71,7 +71,7 @@ proc beaconBlocksByRange*(peer: Peer; headBlockRoot: Eth2Digest; startSlot: Slot
                   msgBytes, seq[SignedBeaconBlock], timeout)
 ```
 
-As you can see, writing this code by hand would be quite tedious and error-prone. There is not much interesting going on. The bulk of the request logic is in the `makeEth2Request` proc that you'll find in `eth2_network.nim`.
+As you can see, writing this code by hand would be quite tedious and error-prone. There is not much interesting going on. The bulk of the request logic is in the `makeEth2Request` and `sendNotificationMsg` procs that you'll find in `eth2_network.nim`.
 
 #### 2. Server-side thunk proc
 

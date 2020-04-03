@@ -2,7 +2,7 @@ This guide tries to provide the rationale behind some of the decisions taken whe
 
 ### So, why does the macro exist in the first place?
 
-The first and foremost goal of the macro is to establish the peer-to-peer protocols as symbols that can be named and referenced in the code. For example, to enable a certain protocol in the node, it should be enough to provide its name:
+The first and foremost goal of the macro is to establish the peer-to-peer protocols as symbols that can be named and referenced in the code. For example, to enable a certain protocol in the beacon node, it should be enough to provide its name:
 
 ```nim
 proc initNetworking =

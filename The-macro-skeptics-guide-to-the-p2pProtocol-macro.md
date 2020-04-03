@@ -39,7 +39,7 @@ All of this rich web of metadata makes it easier to write generic code that impl
 
 ### What is a p2pProtocol definition?
 
-The tricky part to understand here is that the macro assumes that we are building a peer-to-peer application. In a peer-to-peer application all nodes can act as both client and servers and every request and response exists symetrically in both worldviews.
+The tricky part to understand here is that the macro assumes that we are building a peer-to-peer application. In a peer-to-peer application all nodes can act as both clients and servers and every request and response exists symetrically in both worldviews.
 
 When you write the body of the macro, you are writing the implementation of the server worldview. After all, every message may be proccessed in a different way on the server, but the client code for making a request always follows a precise pattern defined in the Eth2 spec.
 

@@ -37,6 +37,8 @@ mkdir -p /tmp/e2s-$ID
 make NIMFLAGS="-d:insecure" NODE_ID=$NODE_ID ${NETWORK}
 ```
 
+> Tip: Don't forget to mark the script as executable by running `chmod +x` on it.
+
 3. Create a SystemD service unit file placed at `/etc/systemd/system/nbc.service` with the following content:
 
 ```txt

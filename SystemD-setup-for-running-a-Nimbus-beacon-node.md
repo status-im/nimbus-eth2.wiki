@@ -1,5 +1,3 @@
-### Steps
-
 1) Clone https://github.com/status-im/nim-beacon-chain and https://github.com/Alethio/eth2stats-client next to each other and follow their respective build instructions. Resulting binaries should appear in `nim-beacon-chain/build/beacon_node` and `eth2stats-client/eth2stats-client`.
 
 2) Create the a script named `run_nimbus_node.sh`, placed next to the cloned repositories:

@@ -5,7 +5,7 @@ and presents its statistics based on the wall clock - thus including the time sp
 
 Keep in mind that the profiled program is paused while GDB gets a backtrace, so don't use very high sampling rates. Also keep an eye on GDB's CPU usage.
 
-## Install the software
+## Get the software
 
 In the same parent directory as nim-beacon-chain:
 

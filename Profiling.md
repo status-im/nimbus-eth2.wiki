@@ -1,4 +1,4 @@
-# using wallClockProfiler
+# Using wallClockProfiler
 
 This profiler is a wrapper around GDB that samples the main thread by getting backtraces
 and presents its statistics based on the wall clock - thus including the time spent waiting for I/O.
@@ -26,6 +26,8 @@ $ cd FlameGraph
 $ git checkout wallClockProfiler
 $ cd ..
 ```
+
+## Profile beacon_node
 
 Start a Medalla node and get the beacon_node PID:
 

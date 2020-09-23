@@ -51,7 +51,7 @@ $ ../FlameGraph/flamegraph.pl profile_19_300_collapsed.txt > profile_19_300.svg
 
 Now you can open "profile_19_300.svg" in a browser and click on individual functions to zoom in.
 
-# Using prof (also wall-clock-based profile)
+# Using prof (also a wall-clock-based profile)
 
 ```bash
 perf record --call-graph dwarf,16000 -e task-clock -p $(pidof beacon_node)
@@ -59,3 +59,5 @@ perf script > out.perf
 ../FlameGraph/stackcollapse-perf.pl out.perf > perf_collapsed.txt
 ../FlameGraph/flamegraph.pl perf_collapsed.txt > perf.svg
 ```
+
+See this for a way to get file names and line numbers: https://github.com/brendangregg/FlameGraph/issues/205#issuecomment-698008393

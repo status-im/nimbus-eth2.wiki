@@ -11,3 +11,9 @@ make update-remote
 git submodule update --recursive vendor/news
 # test, commit, push branch, create PR as usual
 ```
+
+## Checking bootnodes
+
+```
+cat ../eth2-testnets/shared/medalla/bootstrap_nodes.txt | xargs -I % sh -c './eth/p2p/discoveryv5/dcli --log-level:trace --udp-port:9001 ping %'
+```

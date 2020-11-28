@@ -9,3 +9,9 @@ tail -f nbc.log| grep -i "processing message with id\|forwarding message to\|mes
 ```
 curl -d '{"jsonrpc":"2.0","id":"id","method":"peers","params":[] }' -H 'Content-Type: application/json' localhost:9190 -s  | jq
 ```
+
+#### Genesis state pretty print
+
+```
+curl -d '{"jsonrpc":"2.0","method":"get_v1_debug_beacon_states_stateId","params":["genesis"],"id":1}' -H 'Content-Type: application/json' localhost:9190 -s | jq .result
+```

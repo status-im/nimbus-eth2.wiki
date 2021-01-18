@@ -32,6 +32,6 @@ Cons: Upon quitting, a supervisor is likely to restart the process. A naive impl
 
 #### 2. Disabling the affected validator locally
 
-Pros: The user may earn more money if she has other validators on the same node that are not duplicated.
+Pros: The users may earn more money if they have other validators on the same node that are not duplicated.
 
 Cons: Notifying the user for the problem requires a custom alerting mechanism to be implemented. One idea would be to execute a system script that can take an arbitrary action.

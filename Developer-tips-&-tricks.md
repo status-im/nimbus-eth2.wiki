@@ -17,3 +17,10 @@ git submodule update --recursive vendor/news
 ```
 cat ../eth2-testnets/shared/medalla/bootstrap_nodes.txt | xargs -I % sh -c './eth/p2p/discoveryv5/dcli --log-level:trace --udp-port:9001 ping %'
 ```
+
+## Looking for leaks with Boehm GC
+
+```text
+make -j8 NIMFLAGS="--gc:boehm" nimbus_beacon_node
+WEB3_URL="wss://mainnet.infura.io/ws/v3/YOUR_TOKEN" GC_FIND_LEAK=1 ./run-mainnet-beacon-node.sh
+```

@@ -22,5 +22,5 @@ cat ../eth2-testnets/shared/medalla/bootstrap_nodes.txt | xargs -I % sh -c './et
 
 ```text
 make -j8 NIMFLAGS="--gc:boehm" nimbus_beacon_node
-WEB3_URL="wss://mainnet.infura.io/ws/v3/YOUR_TOKEN" GC_FIND_LEAK=1 GC_PRINT_STATS=1 ./run-mainnet-beacon-node.sh
+WEB3_URL="wss://mainnet.infura.io/ws/v3/YOUR_TOKEN" GC_FIND_LEAK=1 GC_PRINT_STATS=1 ./run-mainnet-beacon-node.sh --status-bar:off
 ```
